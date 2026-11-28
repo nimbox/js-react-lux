@@ -13,8 +13,8 @@ consumer must wire up three things once:
 2. **Styles + Tailwind scanning**
 3. **Translations (i18n)**
 
-After that, pick **one of three lanes** for where lux's code is resolved from —
-plain, yalc, or a Vite alias.
+After that, pick **one of two lanes** for where lux's code is resolved from —
+plain or a Vite alias.
 
 ### 1. Peer dependencies
 
@@ -49,7 +49,7 @@ font-size (the base `rem`). Override anything by adding your own `@theme { … }
 
 Tailwind must scan lux's files to generate the utility classes its components
 use. lux's package `exports` do not expose a scannable glob, so resolve the
-package by module resolution — this works no matter where npm or yalc places it:
+package by module resolution — this works wherever the package manager places it:
 
 ```ts
 // tailwind.config.ts
@@ -193,9 +193,9 @@ export function Example() {
 ## Resolution lanes
 
 Choose one lane for where lux is loaded from. The setup above (styles, Tailwind
-config, i18n) is identical for all three.
+config, i18n) is identical for both.
 
-### Lane 1 — Plain (npm registry)
+### Lane 1 — Plain (the registry)
 
 The default. Install and use the published package:
 
@@ -205,35 +205,7 @@ npm install @nimbox/js-react-lux
 
 Nothing further — this is what you build and ship with.
 
-### Lane 2 — yalc (test an unpublished lux build)
-
-Loads a locally built lux into your app without publishing to the registry.
-Requires the `yalc` CLI (`npm install -g yalc`).
-
-In the **lux** repo, push local builds:
-
-```bash
-npm run build && yalc publish   # one-shot
-npm run build:watch:yalc        # rebuild + `yalc push` on every change
-```
-
-In your **app**:
-
-```bash
-yalc add @nimbox/js-react-lux
-npm install
-```
-
-Restart the dev server / rebuild to pick up pushes. The `require.resolve`
-Tailwind config already points at the yalc copy — no changes needed. To return
-to the registry version:
-
-```bash
-yalc remove @nimbox/js-react-lux
-npm install
-```
-
-### Lane 3 — Vite alias (hot-reload lux source)
+### Lane 2 — Vite alias (hot-reload lux source)
 
 Serves lux from **source** for live reload while developing lux and your app
 together. Serve-only — it does not affect `vite build` or `tsc`.

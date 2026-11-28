@@ -233,12 +233,12 @@ export function Choose<O, G = O[]>(props: ChooseProps<O, G> & React.InputHTMLAtt
 
     // Memoize the `supplier` response as a promise, when the `query` changes.
 
-    const getPromisedOptions = useMemo(async () => {
+    const getPromisedOptions = useMemo(() => new Promise<G[]>(resolve => {
 
         const isSearchable = isFunction(supplier);
-        return Promise.resolve(isSearchable ? supplier(query) : supplier);
+        resolve(isSearchable ? supplier(query) : supplier);
 
-    }, [query, supplier]);
+    }), [query, supplier]);
 
     // Instead of memoizing the `chooser`, make it a callable function that can
     // be invoked whenever it is necessary. The `chosenOption` only changes when

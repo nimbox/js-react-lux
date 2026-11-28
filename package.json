@@ -1,6 +1,18 @@
 {
   "name": "@nimbox/js-react-lux",
   "version": "1.2.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.23.0",
+      "onFail": "error"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "^24",
+      "onFail": "error"
+    }
+  },
   "private": false,
   "type": "module",
   "sideEffects": [
@@ -50,11 +62,9 @@
     "check": "tsc -b",
     "test": "vitest run",
     "test:watch": "vitest",
-    "build": "rm -rf dist/* && npm run build:types && rollup -c",
-    "build:yalc": "rm -rf dist/* && npm run build:types && rollup -c && yalc publish",
+    "build": "rm -rf dist/* && pnpm run build:types && rollup -c",
     "build:types": "tsc -p tsconfig.types.json --emitDeclarationOnly --declaration --outDir dist/types",
-    "build:watch": "rm -rf dist/* && npm run build:types && rollup -cw",
-    "build:watch:yalc": "rm -rf dist/* && npm run build:types && rollup -cw -p ./yalc.js",
+    "build:watch": "rm -rf dist/* && pnpm run build:types && rollup -cw",
     "build:emoji": "node scripts/build-emoji.js",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -62,7 +72,7 @@
     "build:storybook": "storybook build"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com/@nimbox"
+    "registry": "https://npm.pkg.github.com"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.16",
@@ -107,11 +117,12 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "eslint-plugin-storybook": "^10.4.6",
-    "execa": "^9.6.0",
+    "globals": "^16.5.0",
     "jsdom": "^25.0.1",
     "postcss": "^8.5.6",
     "react-hook-form": "^7.66.1",
     "remark-gfm": "^4.0.1",
+    "rollup": "^4.68.9",
     "rollup-plugin-copy": "^3.5.0",
     "rollup-plugin-filesize": "^10.0.0",
     "rollup-plugin-peer-deps-external": "^2.2.4",
