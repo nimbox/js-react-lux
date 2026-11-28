@@ -20,42 +20,48 @@
   ],
   "exports": {
     ".": {
+      "source": "./src/index.ts",
       "types": "./dist/types/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./styles/elegant.css": {
-      "default": "./dist/styles/elegant.css"
-    },
-    "./locales/*": "./dist/locales/*",
+    "./styles/elegant.css": "./src/styles/elegant.css",
+    "./locales/*": "./src/locales/*",
     "./figures": {
+      "source": "./src/figures/index.ts",
       "types": "./dist/types/figures/index.d.ts",
       "import": "./dist/figures.js",
       "default": "./dist/figures.js"
     },
     "./modules/calendar": {
+      "source": "./src/modules/calendar/index.ts",
       "types": "./dist/types/modules/calendar/index.d.ts",
       "import": "./dist/modules/calendar.js",
       "default": "./dist/modules/calendar.js"
     },
     "./modules/chat": {
+      "source": "./src/modules/chat/index.ts",
       "types": "./dist/types/modules/chat/index.d.ts",
       "import": "./dist/modules/chat.js",
       "default": "./dist/modules/chat.js"
     },
     "./modules/chat/kits/core": {
+      "source": "./src/modules/chat/kits/core/index.ts",
       "types": "./dist/types/modules/chat/kits/core/index.d.ts",
       "import": "./dist/modules/chat/kits/core.js",
       "default": "./dist/modules/chat/kits/core.js"
     },
     "./modules/kanban": {
+      "source": "./src/modules/kanban/index.ts",
       "types": "./dist/types/modules/kanban/index.d.ts",
       "import": "./dist/modules/kanban.js",
       "default": "./dist/modules/kanban.js"
     }
   },
   "files": [
-    "dist/**/*"
+    "dist/**/*",
+    "src/styles",
+    "src/locales"
   ],
   "scripts": {
     "dev": "vite",
