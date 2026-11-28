@@ -78,7 +78,41 @@
     "build:storybook": "storybook build"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://npm.pkg.github.com",
+    "exports": {
+      ".": {
+        "types": "./dist/types/index.d.ts",
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      },
+      "./styles/elegant.css": "./src/styles/elegant.css",
+      "./locales/*": "./src/locales/*",
+      "./figures": {
+        "types": "./dist/types/figures/index.d.ts",
+        "import": "./dist/figures.js",
+        "default": "./dist/figures.js"
+      },
+      "./modules/calendar": {
+        "types": "./dist/types/modules/calendar/index.d.ts",
+        "import": "./dist/modules/calendar.js",
+        "default": "./dist/modules/calendar.js"
+      },
+      "./modules/chat": {
+        "types": "./dist/types/modules/chat/index.d.ts",
+        "import": "./dist/modules/chat.js",
+        "default": "./dist/modules/chat.js"
+      },
+      "./modules/chat/kits/core": {
+        "types": "./dist/types/modules/chat/kits/core/index.d.ts",
+        "import": "./dist/modules/chat/kits/core.js",
+        "default": "./dist/modules/chat/kits/core.js"
+      },
+      "./modules/kanban": {
+        "types": "./dist/types/modules/kanban/index.d.ts",
+        "import": "./dist/modules/kanban.js",
+        "default": "./dist/modules/kanban.js"
+      }
+    }
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.16",
