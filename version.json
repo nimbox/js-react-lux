@@ -2,6 +2,6 @@
   "tagPrefix": "v",
   "branch": "main",
   "targets": [
-    { "type": "npm", "directory": "." }
+    { "type": "pnpm", "directory": "." }
   ]
 }
