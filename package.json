@@ -1,5 +1,5 @@
 {
-  "name": "@nimbox/js-react-lux",
+  "name": "@nimbox/lux-react",
   "version": "1.2.3",
   "devEngines": {
     "packageManager": {

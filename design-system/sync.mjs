@@ -103,7 +103,7 @@ const tokens = {
     version: 1,
     meta: {
         source: 'github',
-        repo: 'nimbox/js-react-lux',
+        repo: 'nimbox/lux-react',
         ref: `${branch}@${sha}${dirty ? '+uncommitted' : ''}`,
         package: '.',
         paths: { tokens: ['src/styles/elegant.css'], docs: ['src/stories', 'design-system'] },

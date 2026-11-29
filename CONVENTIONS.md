@@ -1,6 +1,6 @@
 # Conventions
 
-Naming and style conventions for `js-react-lux`. Keep entries short and concrete.
+Naming and style conventions for `lux-react`. Keep entries short and concrete.
 
 ## Boolean naming
 

@@ -1,4 +1,4 @@
-# js-react-lux
+# lux-react
 
 A React + Tailwind CSS v4 component library.
 
@@ -22,7 +22,7 @@ lux declares these as peer dependencies; install them in your app alongside a
 Tailwind CSS v4 toolchain:
 
 ```bash
-npm install @nimbox/js-react-lux react react-dom dayjs lodash-es
+npm install @nimbox/lux-react react react-dom dayjs lodash-es
 ```
 
 ### 2. Styles + Tailwind scanning
@@ -31,7 +31,7 @@ In your CSS entry (e.g. `src/index.css`):
 
 ```css
 @import "tailwindcss";
-@import "@nimbox/js-react-lux/styles/elegant.css";  /* lux theme tokens + base rem */
+@import "@nimbox/lux-react/styles/elegant.css";  /* lux theme tokens + base rem */
 @config "./tailwind.config.ts";                     /* path is relative to THIS file */
 ```
 
@@ -59,7 +59,7 @@ import { dirname, join } from 'path';
 const require = createRequire(import.meta.url);
 
 const PACKAGES = [
-    '@nimbox/js-react-lux'
+    '@nimbox/lux-react'
 ];
 
 export default {
@@ -109,8 +109,8 @@ bundle. Good for a small, fixed set of languages.
 ```ts
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import luxEn from '@nimbox/js-react-lux/locales/en/lux.json';
-import luxEs from '@nimbox/js-react-lux/locales/es/lux.json';
+import luxEn from '@nimbox/lux-react/locales/en/lux.json';
+import luxEs from '@nimbox/lux-react/locales/es/lux.json';
 
 i18n.use(initReactI18next).init({
     lng: 'en',
@@ -131,8 +131,8 @@ Merge with your own strings by adding your namespace beside `lux`
 ##### Lazy-load per language (recommended for the primary application)
 
 At scale you don't want every language in the JS bundle. The same raw files are
-resolvable as `@nimbox/js-react-lux/locales/{lng}/lux.json` (on disk:
-`node_modules/@nimbox/js-react-lux/dist/locales/{lng}/lux.json`); serve them
+resolvable as `@nimbox/lux-react/locales/{lng}/lux.json` (on disk:
+`node_modules/@nimbox/lux-react/dist/locales/{lng}/lux.json`); serve them
 and let `i18next-http-backend` fetch **only the active language's** `lux`
 namespace, on demand. If your app already loads its own strings over an HTTP
 backend, you only need to make lux's files available at the same
@@ -176,12 +176,12 @@ init), drop `'lux'` from `ns` and let react-i18next load it on demand.
 
 > lux components name the `lux` namespace explicitly, so your `defaultNS` can be
 > anything. The host only has to load the `lux` namespace, from the raw files at
-> `@nimbox/js-react-lux/locales/<lng>/lux.json` — imported, or served and fetched.
+> `@nimbox/lux-react/locales/<lng>/lux.json` — imported, or served and fetched.
 
 ### Using components
 
 ```tsx
-import { Button } from '@nimbox/js-react-lux';
+import { Button } from '@nimbox/lux-react';
 
 export function Example() {
     return <Button>Save</Button>;
@@ -200,7 +200,7 @@ config, i18n) is identical for both.
 The default. Install and use the published package:
 
 ```bash
-npm install @nimbox/js-react-lux
+npm install @nimbox/lux-react
 ```
 
 Nothing further — this is what you build and ship with.
@@ -220,12 +220,12 @@ export default defineConfig({
         alias: {
             // one entry resolves every subpath (., /figures, /modules/*,
             // /styles/elegant.css) because the src layout mirrors the exports.
-            '@nimbox/js-react-lux': resolve(__dirname, '../path/to/js-react-lux/src')
+            '@nimbox/lux-react': resolve(__dirname, '../path/to/lux-react/src')
         },
         dedupe: ['react', 'react-dom']   // prevents a second React copy (breaks hooks)
     },
     optimizeDeps: {
-        exclude: ['@nimbox/js-react-lux']
+        exclude: ['@nimbox/lux-react']
     }
 });
 ```

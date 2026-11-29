@@ -21,8 +21,8 @@ to have any position on the *data* it renders. That single tension is the whole 
 
 Three layers carry it:
 
-- **BASE** (`@nimbox/js-react-lux/modules/chat`) — content-blind chrome and mechanics.
-- **CORE KIT** (`@nimbox/js-react-lux/modules/chat/kits/core`) — binds the base to a small,
+- **BASE** (`@nimbox/lux-react/modules/chat`) — content-blind chrome and mechanics.
+- **CORE KIT** (`@nimbox/lux-react/modules/chat/kits/core`) — binds the base to a small,
   channel-neutral content vocabulary.
 - **CONSUMER** (e.g. hermes `chat/web`) — maps its own domain into the kit's vocabulary and adds
   the channel-specific types it needs.
@@ -76,7 +76,7 @@ The module must satisfy four requirements, in the owner's words:
 
 ## 2. The three layers (+ atoms)
 
-### BASE — `@nimbox/js-react-lux/modules/chat`
+### BASE — `@nimbox/lux-react/modules/chat`
 
 Content-blind chrome and mechanics. The base **ships no content instances** and makes **no
 assumption about `content`'s shape**. It owns:
@@ -113,7 +113,7 @@ assumption about `content`'s shape**. It owns:
   row slot (`Actions`); it owns **no** action *type* and does **no** dispatch — in-message buttons are
   consumer content composed from this atom (§6/§7).
 
-### CORE KIT — `@nimbox/js-react-lux/modules/chat/kits/core`
+### CORE KIT — `@nimbox/lux-react/modules/chat/kits/core`
 
 Binds the base to a small, channel-**neutral** content vocabulary. It owns:
 
@@ -131,7 +131,7 @@ Binds the base to a small, channel-**neutral** content vocabulary. It owns:
 > the type moves to the consumer (or to a different kit). The core kit's vocabulary stays the set
 > every channel understands identically.
 
-The kit is imported through the deep path `@nimbox/js-react-lux/modules/chat/kits/core` and is
+The kit is imported through the deep path `@nimbox/lux-react/modules/chat/kits/core` and is
 **not** re-exported from the base barrel — the base never depends on the kit.
 
 ### CONSUMER — e.g. hermes `chat/web`
