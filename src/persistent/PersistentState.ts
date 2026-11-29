@@ -2,7 +2,7 @@ export class PersistentState {
 
     private static instance: PersistentState;
     private cache: Record<string, unknown> = {};
-    private readonly storageKey = '@nimbox/js-react-lux/state';
+    private readonly storageKey = '@nimbox/lux-react/state';
     private listeners: Record<string, Set<(value: unknown) => void>> = {};
 
     private constructor() {
